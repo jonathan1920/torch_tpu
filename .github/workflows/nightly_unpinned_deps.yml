@@ -118,7 +118,7 @@ jobs:
 
       # Upload test logs on failure for triage.
       - name: Upload Test Logs on Failure
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: failure()
         with:
           name: bazel-testlogs-${{ matrix.job_info.runner }}-${{ matrix.python_version }}
@@ -139,7 +139,7 @@ jobs:
         run: echo "date=$(date +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
       - name: Check whether one of the jobs failed
         if: contains(needs.run_tests.result, 'failure') && github.event_name != 'pull_request'
-        uses: drivendataorg/failed-build-issue-action@940568ce50eeef3f31a920614cefcc6102d2f930  # v1.3.0
+        uses: drivendataorg/failed-build-issue-action@20c082d7b8ad9e32464211b83fe07b1175164335  # v1.4.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           label-name: "ci:unpinned-deps-failed"

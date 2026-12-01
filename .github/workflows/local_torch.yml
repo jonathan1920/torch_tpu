@@ -226,7 +226,7 @@ jobs:
     steps:
       - name: Check whether one of the jobs failed
         if: contains(needs.build_and_test_wheel.result, 'failure') && github.event_name != 'pull_request'
-        uses: drivendataorg/failed-build-issue-action@940568ce50eeef3f31a920614cefcc6102d2f930  # v1.3.0
+        uses: drivendataorg/failed-build-issue-action@20c082d7b8ad9e32464211b83fe07b1175164335  # v1.4.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           label-name: "ci:local-torch-failed"
